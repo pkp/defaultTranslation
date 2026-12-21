@@ -121,8 +121,8 @@ class DefaultTranslationPlugin extends GenericPlugin
                 $locales,
                 fn (LocaleMetadata $a, LocaleMetadata $b) =>
                     ($b->getScript() === $metadata->getScript()) - ($a->getScript() === $metadata->getScript())
-                    ?: strcmp($a->getCountry(), $b->getCountry())
-                    ?: strcmp($a->getScript(), $b->getScript())
+                    ?: $a->getCountry() <=> $b->getCountry()
+                    ?: $a->getScript() <=> $b->getScript()
             );
             $cache[$locale] = $locales = array_map(fn (LocaleMetadata $metadata) => $metadata->locale, $locales);
         }
